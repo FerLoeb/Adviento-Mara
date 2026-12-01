@@ -347,6 +347,56 @@
       to { transform: scale(1); }
     }
 
+    /* Pop-up especial del 2 de diciembre */
+    .dec2-modal-card {
+      max-width: 430px;
+      text-align: center;
+      padding: 30px 26px;
+      background: linear-gradient(165deg, #321d47 0%, #171026 100%);
+      border: 2px solid var(--gold-bright);
+    }
+
+    .dec2-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 50px;
+      background: rgba(230, 190, 116, 0.16);
+      border: 1px solid rgba(230, 190, 116, 0.4);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .dec2-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .dec2-text {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .dec2-text strong {
+      color: var(--gold-bright);
+    }
+
+    .dec2-cta {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
     /* Rejilla interior estilo tarjeta Track */
     .track-sheet {
       border: 2px solid var(--track-border);
@@ -561,6 +611,20 @@
   <!-- Aviso flotante -->
   <div class="toast" id="toast"></div>
 
+  <!-- Pop-up especial del 2 de diciembre -->
+  <div class="modal-overlay" id="dec2-modal" onclick="handleDec2OverlayClick(event)">
+    <div class="modal-card dec2-modal-card">
+      <div class="dec2-badge">2 de Diciembre · Aviso Especial</div>
+      <h2 class="dec2-title">¿Demasiado fácil?</h2>
+      <p class="dec2-text">
+        Desde ahora, <strong>¡los tracks son acumulativos!</strong><br><br>
+        Sería bueno que intentes cumplir <strong>TODOS</strong> todos los días.
+      </p>
+      <div class="dec2-cta">¡A por ello!</div>
+      <button class="btn-close" onclick="closeDec2Modal()">¡Acepto el reto!</button>
+    </div>
+  </div>
+
   <!-- Modal estilo Track (Texto + Reto) -->
   <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
     <div class="modal-card">
@@ -585,7 +649,10 @@
 
   <script>
     // Añade ?preview=true al final de la URL para previsualizar todos los días abiertos
-    const isPreview = new URLSearchParams(window.location.search).get('preview') === 'true';
+    // Añade ?testdec2=true al final de la URL para probar el pop-up del 2 de diciembre
+    const params = new URLSearchParams(window.location.search);
+    const isPreview = params.get('preview') === 'true';
+    const isTestDec2 = params.get('testdec2') === 'true';
 
     // Estructura Track (Texto + Reto) del 29 de noviembre al 24 de diciembre de 2026
     // Usa \n\n en "text" para separar párrafos como en la ficha
@@ -810,6 +877,27 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const totalDoors = adventDays.length;
+
+    // Pop-up especial a partir del 2 de diciembre de 2026
+    const dec2Date = new Date(2026, 11, 2);
+    const hasSeenDec2 = localStorage.getItem('adviento2026_dec2_popup_seen') === 'true';
+
+    function showDec2Modal() {
+      document.getElementById('dec2-modal').style.display = 'flex';
+    }
+
+    function closeDec2Modal() {
+      document.getElementById('dec2-modal').style.display = 'none';
+      localStorage.setItem('adviento2026_dec2_popup_seen', 'true');
+    }
+
+    function handleDec2OverlayClick(e) {
+      if (e.target.id === 'dec2-modal') closeDec2Modal();
+    }
+
+    if (isTestDec2 || (today >= dec2Date && !hasSeenDec2)) {
+      showDec2Modal();
+    }
 
     // Encender velas de la Corona de Adviento 2026 (29 nov, 6 dic, 13 dic, 20 dic)
     const candleDates = [
