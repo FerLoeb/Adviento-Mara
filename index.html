@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Camino a Belén · Adviento 2026</title>
-    <!-- Favicon (Icono de la pestaña) -->
+  <!-- Favicon (Icono de la pestaña) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1429'/%3E%3Cpath d='M32 8 L37 25 L54 32 L37 39 L32 56 L27 39 L10 32 L27 25 Z' fill='%23ffe1a3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e6be74'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
     /* Cabecera y Corona de Adviento */
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
     }
 
     .badge {
@@ -186,12 +186,92 @@
       transition: width 0.5s ease;
     }
 
+    /* Tabla resumen de Tracks abiertos (acumulables) */
+    .summary-section {
+      display: none;
+      margin: 26px auto 34px;
+      background: rgba(22, 51, 54, 0.45);
+      border: 1.5px solid rgba(105, 229, 194, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .summary-header {
+      padding: 13px 18px;
+      background: rgba(105, 229, 194, 0.12);
+      border-bottom: 1px solid rgba(105, 229, 194, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #8cf2d4;
+    }
+
+    .summary-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .summary-table-wrapper {
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .summary-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .summary-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .summary-table tr:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .summary-table td {
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+
+    .summary-date {
+      white-space: nowrap;
+      font-weight: 700;
+      color: var(--gold-bright);
+      width: 92px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-track-desc {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
     /* Cuadrícula de Adviento (26 días) */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
       gap: 18px;
-      margin-top: 35px;
+      margin-top: 25px;
     }
 
     .door {
@@ -345,56 +425,6 @@
 
     @keyframes popIn {
       to { transform: scale(1); }
-    }
-
-    /* Pop-up especial del 2 de diciembre */
-    .dec2-modal-card {
-      max-width: 430px;
-      text-align: center;
-      padding: 30px 26px;
-      background: linear-gradient(165deg, #321d47 0%, #171026 100%);
-      border: 2px solid var(--gold-bright);
-    }
-
-    .dec2-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 50px;
-      background: rgba(230, 190, 116, 0.16);
-      border: 1px solid rgba(230, 190, 116, 0.4);
-      color: var(--gold-bright);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .dec2-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    .dec2-text {
-      font-size: 1.02rem;
-      line-height: 1.65;
-      color: var(--text-main);
-      margin-bottom: 22px;
-    }
-
-    .dec2-text strong {
-      color: var(--gold-bright);
-    }
-
-    .dec2-cta {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
     }
 
     /* Rejilla interior estilo tarjeta Track */
@@ -553,6 +583,16 @@
       .track-body {
         padding: 16px;
       }
+      .summary-table td {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+      }
+      .summary-date {
+        width: 76px;
+      }
+      .summary-hint {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -601,6 +641,19 @@
       </div>
     </header>
 
+    <!-- Tabla resumen de Tracks abiertos -->
+    <section class="summary-section" id="summary-section">
+      <div class="summary-header">
+        <span class="summary-title">📋 Tus Tracks acumulados</span>
+        <span class="summary-hint">Pulsa una fila para releer el Track</span>
+      </div>
+      <div class="summary-table-wrapper">
+        <table class="summary-table">
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <main class="grid" id="calendar-grid"></main>
 
     <footer>
@@ -610,20 +663,6 @@
 
   <!-- Aviso flotante -->
   <div class="toast" id="toast"></div>
-
-  <!-- Pop-up especial del 2 de diciembre -->
-  <div class="modal-overlay" id="dec2-modal" onclick="handleDec2OverlayClick(event)">
-    <div class="modal-card dec2-modal-card">
-      <div class="dec2-badge">2 de Diciembre · Aviso Especial</div>
-      <h2 class="dec2-title">¿Demasiado fácil?</h2>
-      <p class="dec2-text">
-        Desde ahora, <strong>¡los tracks son acumulativos!</strong><br><br>
-        Sería bueno que intentes cumplir <strong>TODOS</strong> todos los días.
-      </p>
-      <div class="dec2-cta">¡A por ello!</div>
-      <button class="btn-close" onclick="closeDec2Modal()">¡Acepto el reto!</button>
-    </div>
-  </div>
 
   <!-- Modal estilo Track (Texto + Reto) -->
   <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
@@ -649,10 +688,7 @@
 
   <script>
     // Añade ?preview=true al final de la URL para previsualizar todos los días abiertos
-    // Añade ?testdec2=true al final de la URL para probar el pop-up del 2 de diciembre
-    const params = new URLSearchParams(window.location.search);
-    const isPreview = params.get('preview') === 'true';
-    const isTestDec2 = params.get('testdec2') === 'true';
+    const isPreview = new URLSearchParams(window.location.search).get('preview') === 'true';
 
     // Estructura Track (Texto + Reto) del 29 de noviembre al 24 de diciembre de 2026
     // Usa \n\n en "text" para separar párrafos como en la ficha
@@ -877,27 +913,7 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const totalDoors = adventDays.length;
-
-    // Pop-up especial a partir del 2 de diciembre de 2026
-    const dec2Date = new Date(2026, 11, 2);
-    const hasSeenDec2 = localStorage.getItem('adviento2026_dec2_popup_seen') === 'true';
-
-    function showDec2Modal() {
-      document.getElementById('dec2-modal').style.display = 'flex';
-    }
-
-    function closeDec2Modal() {
-      document.getElementById('dec2-modal').style.display = 'none';
-      localStorage.setItem('adviento2026_dec2_popup_seen', 'true');
-    }
-
-    function handleDec2OverlayClick(e) {
-      if (e.target.id === 'dec2-modal') closeDec2Modal();
-    }
-
-    if (isTestDec2 || (today >= dec2Date && !hasSeenDec2)) {
-      showDec2Modal();
-    }
+    const doorElements = {};
 
     // Encender velas de la Corona de Adviento 2026 (29 nov, 6 dic, 13 dic, 20 dic)
     const candleDates = [
@@ -921,6 +937,32 @@
       document.getElementById('progress-fill').style.width = `${(count / totalDoors) * 100}%`;
     }
 
+    // Construir y actualizar la tabla superior con los días abiertos
+    function renderSummaryTable() {
+      const section = document.getElementById('summary-section');
+      const tbody = document.getElementById('summary-tbody');
+      const openedItems = adventDays.filter(item => openedDays.includes(item.id));
+
+      if (openedItems.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'block';
+      tbody.innerHTML = '';
+
+      openedItems.forEach(item => {
+        const shortMonth = item.month === 10 ? 'Nov' : 'Dic';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="summary-date">${item.day} ${shortMonth}</td>
+          <td class="summary-track-desc">${item.challenge}</td>
+        `;
+        tr.onclick = () => openModal(item, doorElements[item.id]);
+        tbody.appendChild(tr);
+      });
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.innerText = msg;
@@ -937,6 +979,7 @@
 
       const door = document.createElement('div');
       door.className = `door ${isAvailable ? 'available' : ''} ${item.isSunday ? 'sunday' : ''} ${isOpened ? 'opened' : ''}`;
+      doorElements[item.id] = door;
 
       let topLabel = `Track ${item.track}`;
       if (item.month === 11 && item.day === 24) {
@@ -963,6 +1006,7 @@
     });
 
     updateProgress();
+    renderSummaryTable();
 
     function openModal(item, doorEl) {
       const monthName = item.month === 10 ? 'Noviembre' : 'Diciembre';
@@ -984,9 +1028,12 @@
       if (!openedDays.includes(item.id)) {
         openedDays.push(item.id);
         localStorage.setItem('adviento2026_tracks', JSON.stringify(openedDays));
-        doorEl.classList.add('opened');
-        doorEl.querySelector('.door-status').innerText = '✓ Abierta';
+        if (doorEl) {
+          doorEl.classList.add('opened');
+          doorEl.querySelector('.door-status').innerText = '✓ Abierta';
+        }
         updateProgress();
+        renderSummaryTable();
       }
     }
 
